@@ -43,6 +43,23 @@
       padding: 0;
     }
 
+    #rain {
+      position: relative;
+      z-index: 0;
+    }
+
+    #canvasOfDoom {
+      position: relative;
+      z-index: 1;
+    }
+
+    #rainOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
     a, any-link {
       color: white;
       text-decoration: none;
@@ -125,13 +142,16 @@
 
 <!-- The Body -->
 <body>
-  <canvas id="canvasOfDoom">
-    <h1>Well this sucks; your browser is outdated. :(</h1>
+  <div id="rain">
+    <canvas id="canvasOfDoom">
+      <h1>Well this sucks; your browser is outdated. :(</h1>
 
-    <p>Please consider <a href="https://browser-update.org/update.html" target="_blank">upgrading</a> and visiting again.</p>
-    <p>TLDR - Full stack software developer, product shipper, and lifelong learner. Have had the pleasure of working with the automotive, entertainment, telecom, sports, and other industries to deploy solutions in a highly interactive and compelling manner. Have also presented work at events like TEDx Silicon North and  has also been featured in major publications, including The Globe and Mail and The Toronto Star.</p>
-    <p><a href="https://twitter.com/dwayneforde" target="_blank">Twitter</a> <a href="https://www.linkedin.com/in/dwayneforde/" target="_blank">LinkedIn</a> <a href="https://www.instagram.com/dwayneforde/" target="_blank">Instagram</a> <a href="https://github.com/Osis" target="_blank">Github</a></p>
-  </canvas>
+      <p>Please consider <a href="https://browser-update.org/update.html" target="_blank">upgrading</a> and visiting again.</p>
+      <p>TLDR - Full stack software developer, product shipper, and lifelong learner. Have had the pleasure of working with the automotive, entertainment, telecom, sports, and other industries to deploy solutions in a highly interactive and compelling manner. Have also presented work at events like TEDx Silicon North and  has also been featured in major publications, including The Globe and Mail and The Toronto Star.</p>
+      <p><a href="https://twitter.com/dwayneforde" target="_blank">Twitter</a> <a href="https://www.linkedin.com/in/dwayneforde/" target="_blank">LinkedIn</a> <a href="https://www.instagram.com/dwayneforde/" target="_blank">Instagram</a> <a href="https://github.com/Osis" target="_blank">Github</a></p>
+    </canvas>
+    <canvas id="rainOverlay" aria-hidden="true"></canvas>
+  </div>
   <div class="bar">
     <div class= "btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color:#ff5050;"></div>
     <div class= "btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color:#3ba948;"></div>
@@ -144,65 +164,111 @@
 
 <!-- The Brains -->
 <script type="text/javascript">
-  var c = document.getElementById("canvasOfDoom");
-  var ctx = c.getContext('2d');
+  var rain = document.getElementById("rain");
+  var activeRain = document.getElementById("canvasOfDoom").getContext('2d');
+  var fadingRain = document.getElementById("rainOverlay").getContext('2d');
+  var trailFade = "rgba(0,0,0,.035)";
+  var layerDuration = 2000;
+  var layerStartedAt;
   var textColor = "#3ba948";
-  var bgColor = "rgba(0,0,0,.08)";
   var columnWidth = 10;
   var dropStep = 15;
-  var yPositions = [];
+  var streams = [];
+
+  function createStream(y, now, delay) {
+    var stepInterval = 90 + Math.random() * 90;
+    return {
+      y: y,
+      stepInterval: stepInterval,
+      nextStepAt: now + delay + Math.random() * stepInterval
+    };
+  }
 
   // Fullscreen Canvas
   function fillScreen() {
-    var previousHeight = c.height;
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
+    var width = window.innerWidth;
+    var height = window.innerHeight;
+    var previousHeight = activeRain.canvas.height;
+    var now = performance.now();
+    [activeRain, fadingRain].forEach(function(context) {
+      context.canvas.width = width;
+      context.canvas.height = height;
+      context.font = '10pt Courier New';
+      context.textAlign = 'center';
+    });
+    layerStartedAt = now;
 
-    if (previousHeight !== c.height) {
+    if (previousHeight !== height) {
       // Keep visible streams at the same relative height and scatter offscreen streams.
-      yPositions.forEach(function(y, index) {
-        var progress = y < previousHeight ? y / previousHeight : Math.random();
-        yPositions[index] = Math.floor(progress * c.height);
+      streams.forEach(function(stream) {
+        var progress = stream.y < previousHeight ? stream.y / previousHeight : Math.random();
+        stream.y = Math.floor(progress * height);
       });
     }
 
-    var columnCount = Math.max(1, Math.floor(c.width / columnWidth));
-    while (yPositions.length < columnCount) {
-      yPositions.push(Math.floor(Math.random() * c.height));
+    var columnCount = Math.max(1, Math.floor(width / columnWidth));
+    while (streams.length < columnCount) {
+      streams.push(createStream(Math.floor(Math.random() * height), now, 0));
     }
-    yPositions.length = columnCount;
-
-    // Resizing the canvas resets the drawing context's settings.
-    ctx.font = '10pt Courier New';
-    ctx.textAlign = 'center';
+    streams.length = columnCount;
   }
   window.addEventListener('resize', fillScreen, false);
   fillScreen();
 
   function draw() {
-    // Fade
-    ctx.fillStyle=bgColor;
-    ctx.fillRect(0,0,c.width,c.height);
+    var now = performance.now();
+    var width = activeRain.canvas.width;
+    var height = activeRain.canvas.height;
+    var elapsed = now - layerStartedAt;
 
-    // Text
-    var firstColumnX = (c.width - (yPositions.length - 1) * columnWidth) / 2;
-    ctx.fillStyle=textColor;
-    var earlyResetChance = dropStep / (2 * c.height);
-    yPositions.forEach(function(y, index) {
-      var text = String.fromCharCode(65393+Math.random()*32);
-      var x = firstColumnX + index * columnWidth;
-      ctx.fillText(text, x, y);
-      // Most streams reach the bottom. A few restart in the lower half to vary their lengths.
-      if (y >= c.height + dropStep || (y > c.height / 2 && Math.random() < earlyResetChance)) {
-        yPositions[index] = 0;
+    // Retire each layer after its fade so canvas rounding cannot leave old glyphs behind.
+    if (elapsed >= layerDuration) {
+      var retired = fadingRain;
+      fadingRain = activeRain;
+      activeRain = retired;
+      activeRain.clearRect(0, 0, width, height);
+      activeRain.canvas.style.opacity = 1;
+      activeRain.canvas.style.zIndex = 1;
+      fadingRain.canvas.style.zIndex = 0;
+      if (elapsed >= 2 * layerDuration) {
+        fadingRain.clearRect(0, 0, width, height);
+        layerStartedAt = now;
       } else {
-        yPositions[index] = y + dropStep;
+        layerStartedAt += layerDuration;
+      }
+      elapsed = now - layerStartedAt;
+    }
+    var remaining = 1 - elapsed / layerDuration;
+    fadingRain.canvas.style.opacity = remaining * remaining;
+
+    activeRain.globalCompositeOperation = 'destination-out';
+    activeRain.fillStyle = trailFade;
+    activeRain.fillRect(0, 0, width, height);
+    activeRain.globalCompositeOperation = 'source-over';
+
+    var firstColumnX = (width - (streams.length - 1) * columnWidth) / 2;
+    var earlyResetChance = dropStep / (2 * height);
+    activeRain.fillStyle = textColor;
+    streams.forEach(function(stream, index) {
+      if (now < stream.nextStepAt) return;
+
+      var text = String.fromCharCode(65393 + Math.random() * 32);
+      var x = firstColumnX + index * columnWidth;
+      activeRain.fillText(text, x, stream.y);
+      // Most streams reach the bottom. A few restart in the lower half to vary their lengths.
+      if (stream.y >= height + dropStep || (stream.y > height / 2 && Math.random() < earlyResetChance)) {
+        streams[index] = createStream(dropStep, now, 100 + Math.random() * 600);
+      } else {
+        stream.y += dropStep;
+        // Keep the cadence between frames and skip missed steps after a long pause.
+        stream.nextStepAt += stream.stepInterval;
+        if (stream.nextStepAt <= now) stream.nextStepAt = now + stream.stepInterval;
       }
     });
   }
 
-  function setTextColour(c) {
-    window.textColor = c;
+  function setTextColour(color) {
+    textColor = color;
   }
 
   function toggleBgColour(event) {
@@ -210,16 +276,16 @@
     var btns = event.srcElement.parentElement.children;
     var btnClass;
     var bgBtnClass;
-    var windowBgColor;
+    var rainBgColor;
 
     if (e.classList.length < 2) {
       bgBtnClass = "btn bgBlack borderBlack";
       btnClass = "btn borderBlack";
-      windowBgColor = "rgba(255,255,255,.08)";
+      rainBgColor = "white";
       bodyClass = "black";
     } else {
       bgBtnClass = btnClass = "btn";
-      windowBgColor = "rgba(0,0,0,.08)";
+      rainBgColor = "black";
       bodyClass = "";
     }
 
@@ -228,7 +294,7 @@
     }
 
     e.className = bgBtnClass;
-    window.bgColor = windowBgColor;
+    rain.style.backgroundColor = rainBgColor;
     document.body.className = bodyClass;
   }
 
