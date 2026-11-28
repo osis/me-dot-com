@@ -145,39 +145,41 @@
 <!-- The Brains -->
 <script type="text/javascript">
   var c = document.getElementById("canvasOfDoom");
+  var ctx = c.getContext('2d');
   var textColor = "#3ba948";
   var bgColor = "rgba(0,0,0,.08)";
+  var columnWidth = 10;
+  var yPositions = [];
 
   // Fullscreen Canvas
   function fillScreen() {
     c.width = window.innerWidth;
     c.height = window.innerHeight;
+
+    var columnCount = Math.max(1, Math.floor(c.width / columnWidth));
+    while (yPositions.length < columnCount) {
+      yPositions.push(0);
+    }
+    yPositions.length = columnCount;
+
+    // Resizing the canvas resets the drawing context's settings.
+    ctx.font = '10pt Courier New';
+    ctx.textAlign = 'center';
   }
   window.addEventListener('resize', fillScreen, false);
   fillScreen();
 
-  // Draw
-  var yPositions;
-
-  function doomInit() {
-    yPositions = Array(300).join(0).split('');
-
-    var ctx=c.getContext('2d');
-    ctx.font = '10pt Courier New';
-  }
-  doomInit()
-
   function draw() {
     // Fade
-    var ctx=c.getContext('2d');
     ctx.fillStyle=bgColor;
     ctx.fillRect(0,0,c.width,c.height);
 
     // Text
+    var firstColumnX = (c.width - (yPositions.length - 1) * columnWidth) / 2;
     ctx.fillStyle=textColor;
-    yPositions.map(function(y, index) {
-      text = String.fromCharCode(65393+Math.random()*32);
-      x = (index * 10)+10;
+    yPositions.forEach(function(y, index) {
+      var text = String.fromCharCode(65393+Math.random()*32);
+      var x = firstColumnX + index * columnWidth;
       ctx.fillText(text, x, y);
       if(y > 100 + Math.random()*1e4) {
         yPositions[index]=0;
