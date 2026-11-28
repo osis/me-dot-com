@@ -1,1 +1,1 @@
-![matrix](https://cloud.githubusercontent.com/assets/347097/20942629/380934a8-bbca-11e6-896d-88dc9ac33cd3.gif)
+![Matrix rain cycling through green, red, blue, and light mode](https://github.com/user-attachments/assets/eaf2f6c0-66be-4194-bda4-953f41b25574)
