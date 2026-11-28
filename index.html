@@ -1,444 +1,503 @@
 <html lang="en">
-
-<!-- The Looks -->
-<head>
-  <meta charset="utf-8" />
-  <title>Dwayne Forde</title>
-  <link rel="shortcut icon" href="data:image/x-icon;base64,R0lGODlhEAAQAPEAAAAAAADmNgAAAAAAACH5BAlGAAIAIf8LTkVUU0NBUEUyLjADAQAAACwAAAAAEAAQAAAC5wQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAQAAAAgUAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAh+QQJRgACACwAAAAAEAAQAAAC5wQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAA7" rel="icon" type="image/x-icon" /> 
-  <meta name="description" content="Product shipper, tech/org advisor, and lifelong tech tinkerer. Former interim-CTO, principal engineer, and product shipper in general at True Diversity, VMware, Pivotal, and Xtreme Labs." />
-  <meta name="author" content="Dwayne Forde" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <!-- Google -->
-  <meta name="google-site-verification" content="YNe6E5LWyOJD8s82D-Jx_-1mvQerzm6Qwl6CVBaFIFg" />
-  <meta name="google-site-verification" content="zOLzaMltvpD2NhwSf7obo2xiUJVnVWTbxj23Q9TziVM" />
-  <meta name="google-site-verification" content="myoyjK-3Q27eqqcIeATsQR295Eq_llKL5-8WrSurcBE" />
-  <meta name="google-site-verification" content="RtRRvRUqBVWMk8bctarKJwE2d5lnTlC7GvbqShTXHrE" />
-	<script type="application/ld+json">
-		{
-		  "@context": "http://schema.org",
-		  "@type": "Person",
-			"name" : "Dwayne Forde",
-			"givenName" : "Dwayne",
-		  "familyName" : "Forde",
-		  "url": "http://www.dwayne.io",
-      "homeLocation": "Toronto",
-		  "sameAs": [
-        "https://github.com/osis",
-		  	"https://twitter.com/dwayneforde",
-        "https://www.linkedin.com/in/dwayneforde/",
-        "https://medium.com/@dwayneforde"
-		  ]
-		}
-	</script>
-  <!-- /Google --> 
-  <link href="https://use.fontawesome.com/releases/v5.0.2/css/all.css" rel="stylesheet">
-  <style>
-    html, body {
-      font-family: "Courier New", Courier, monospace;
-      color: white;
-      background-color: black;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-    }
-
-    #rain {
-      position: relative;
-      z-index: 0;
-    }
-
-    #canvasOfDoom {
-      display: block;
-    }
-
-    a, any-link {
-      color: white;
-      text-decoration: none;
-      margin: 0px 3px;
-    }
-
-    p a, p a:-webkit-any-link {
-      color: lime;
-      text-decoration: underline;
-      margin: auto;
-    }
-
-    .bgBlack {
-      background-color: black !important;
-    }
-
-    .borderBlack {
-      border-color: black !important;
-    }
-
-    .black, .black a, .black a:-webkit-any-link {
-      color: black;
-    }
-
-
-    #name, #social {
-      position: absolute;
-      bottom: 8px;
-    }
-
-    #name {
-      left: 8px;
-    }
-
-    #social {
-      font-family: "Font Awesome 5 Brands";
-      font-size: 1.1em;
-      right: 8px;
-    }
-
-    .bar {
-      position: absolute;
-      bottom: 0;
-
-      width: 136px;
-      left: 50%;
-      margin-left: -68px;
-      text-align: center;
-    }
-
-    .bar .btn {
-      float: left;
-      width: 20px;
-      height: 20px;
-      margin: 5px;
-
-      border: 2px solid white;
-      border-radius: 20px;
-      background-color: white;
-      -webkit-transition: all 1s linear;
-    }
-
-    .content {
-      text-align: center;
-      position: absolute;
-      overflow: hidden;
-      background-color:rgba(0, 0, 0, 0.8);
-      left: 50%;
-      width: 34%;
-      height: 0px;
-      margin-left: -17%;
-      -webkit-transition: height 4s ease-out;
-    }
-
-    .content img {
-      width: 90%;
-    }
-  </style>
-</head>
-
-<!-- The Body -->
-<body>
-  <div id="rain">
-    <canvas id="canvasOfDoom">
-      <h1>Well this sucks; your browser is outdated. :(</h1>
-
-      <p>Please consider <a href="https://browser-update.org/update.html" target="_blank">upgrading</a> and visiting again.</p>
-      <p>TLDR - Full stack software developer, product shipper, and lifelong learner. Have had the pleasure of working with the automotive, entertainment, telecom, sports, and other industries to deploy solutions in a highly interactive and compelling manner. Have also presented work at events like TEDx Silicon North and  has also been featured in major publications, including The Globe and Mail and The Toronto Star.</p>
-      <p><a href="https://twitter.com/dwayneforde" target="_blank">Twitter</a> <a href="https://www.linkedin.com/in/dwayneforde/" target="_blank">LinkedIn</a> <a href="https://www.instagram.com/dwayneforde/" target="_blank">Instagram</a> <a href="https://github.com/Osis" target="_blank">Github</a></p>
-    </canvas>
-  </div>
-  <div class="bar">
-    <div class= "btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color:#ff5050;"></div>
-    <div class= "btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color:#79f454;"></div>
-    <div class= "btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color:#33ccff;"></div>
-    <div class= "btn" onClick="toggleBgColour(event)"></div>
-  </div>
-  <div id="name"></div>
-  <div id="social"></div>
-</body>
-
-<!-- The Brains -->
-<script type="text/javascript">
-  var rain = document.getElementById("rain");
-  var canvas = document.getElementById("canvasOfDoom");
-  var context = canvas.getContext('2d');
-  var glyphAtlas = document.createElement('canvas').getContext('2d');
-  var glyphField = document.createElement('canvas').getContext('2d');
-  var streamMask = document.createElement('canvas').getContext('2d');
-  var trailRamp = document.createElement('canvas').getContext('2d');
-  var symbols = 'ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ZNVX=+<>*';
-  var textColor = "#79f454";
-  var lightBackground = false;
-  var columnWidth = 13 / 0.7;
-  var rowHeight = 11;
-  var animationSpeed = 0.4;
-  var columns = [];
-  var width, height, pixelRatio, rowCount, glyphSize;
-  var resizeTimer;
-  var paintInterval = 1000 / 60;
-  var nextPaintAt = 0;
-  var previousFrame;
-
-  // The mask uses a single fading strip, scaled to each stream's length.
-  trailRamp.canvas.width = 1;
-  trailRamp.canvas.height = 128;
-  var fade = trailRamp.createLinearGradient(0, 0, 0, trailRamp.canvas.height);
-  fade.addColorStop(0, 'transparent');
-  fade.addColorStop(0.1, 'rgba(0,0,0,.32)');
-  fade.addColorStop(0.4, 'rgba(0,0,0,.63)');
-  fade.addColorStop(1, 'black');
-  trailRamp.fillStyle = fade;
-  trailRamp.fillRect(0, 0, 1, trailRamp.canvas.height);
-
-  function between(min, max) {
-    return min + Math.random() * (max - min);
-  }
-
-  function randomGlyph() {
-    return {
-      symbol: Math.floor(Math.random() * symbols.length),
-      brightness: Math.random() < 0.1 ? 0.2 : between(0.72, 1)
-    };
-  }
-
-  function createStream(head) {
-    return {
-      head: head,
-      length: between(23, 62),
-      gap: between(5, 32),
-      brightness: between(0.7, 1)
-    };
-  }
-
-  function createColumn() {
-    var stream = createStream(0);
-    stream.head = between(0, stream.length + stream.gap);
-    return {
-      speed: between(7, 28),
-      xOffset: between(-1.8, 1.8),
-      yOffset: between(0, rowHeight),
-      flickerIn: between(0.04, 0.14),
-      glyphs: [],
-      streams: [stream]
-    };
-  }
-
-  function fillColumn(column) {
-    var previousRows = column.glyphs.length;
-    while (column.glyphs.length < rowCount) {
-      column.glyphs.push(randomGlyph());
-    }
-    column.glyphs.length = rowCount;
-    if (rowCount <= previousRows) return;
-
-    // Seed the lower rows on load and when the viewport grows.
-    var oldest = column.streams[0];
-    while (oldest.head < rowCount) {
-      var older = createStream(0);
-      older.head = oldest.head + older.length + older.gap;
-      if (older.head - older.length >= rowCount) break;
-      column.streams.unshift(older);
-      oldest = older;
-    }
-  }
-
-  function buildGlyphAtlas() {
-    // Cache a regular glyph and a glowing head for each symbol.
-    glyphSize = Math.ceil(18 * pixelRatio);
-    var size = glyphSize / pixelRatio;
-    glyphAtlas.canvas.width = glyphSize * symbols.length;
-    glyphAtlas.canvas.height = 2 * glyphSize;
-    glyphAtlas.scale(pixelRatio, pixelRatio);
-    glyphAtlas.font = 'bold 12px "Courier New", monospace';
-    glyphAtlas.textAlign = 'center';
-    glyphAtlas.textBaseline = 'middle';
-    glyphAtlas.fillStyle = textColor;
-    for (var index = 0; index < symbols.length; index++) {
-      glyphAtlas.save();
-      glyphAtlas.translate((index + 0.5) * size, size / 2);
-      glyphAtlas.scale(-1, 1);
-      glyphAtlas.fillText(symbols[index], 0, 0, 8);
-      glyphAtlas.shadowColor = textColor;
-      glyphAtlas.shadowBlur = 3 * pixelRatio;
-      glyphAtlas.fillText(symbols[index], 0, size, 8);
-      glyphAtlas.shadowBlur = 0;
-      glyphAtlas.fillStyle = lightBackground ? 'rgba(0,0,0,.3)' : 'rgba(255,255,255,.42)';
-      glyphAtlas.fillText(symbols[index], 0, size, 8);
-      glyphAtlas.restore();
-    }
-    if (lightBackground) {
-      glyphAtlas.globalCompositeOperation = 'source-atop';
-      glyphAtlas.fillStyle = 'rgba(0,0,0,.3)';
-      glyphAtlas.fillRect(0, 0, size * symbols.length, 2 * size);
-    }
-    glyphField.clearRect(0, 0, columns.length * columnWidth, height);
-    columns.forEach(function(column, index) {
-      for (var row = 0; row < column.glyphs.length; row++) {
-        paintGlyph(column, index, row, false);
+  <!-- The Looks -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Dwayne Forde</title>
+    <link
+      rel="shortcut icon"
+      href="data:image/x-icon;base64,R0lGODlhEAAQAPEAAAAAAADmNgAAAAAAACH5BAlGAAIAIf8LTkVUU0NBUEUyLjADAQAAACwAAAAAEAAQAAAC5wQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAQAAAAgUAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAh+QQJRgACACwAAAAAEAAQAAAC5wQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAA7"
+      rel="icon"
+      type="image/x-icon"
+    />
+    <meta
+      name="description"
+      content="Product shipper, tech/org advisor, and lifelong tech tinkerer. Former interim-CTO, principal engineer, and product shipper in general at True Diversity, VMware, Pivotal, and Xtreme Labs."
+    />
+    <meta name="author" content="Dwayne Forde" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <!-- Google -->
+    <meta name="google-site-verification" content="YNe6E5LWyOJD8s82D-Jx_-1mvQerzm6Qwl6CVBaFIFg" />
+    <meta name="google-site-verification" content="zOLzaMltvpD2NhwSf7obo2xiUJVnVWTbxj23Q9TziVM" />
+    <meta name="google-site-verification" content="myoyjK-3Q27eqqcIeATsQR295Eq_llKL5-8WrSurcBE" />
+    <meta name="google-site-verification" content="RtRRvRUqBVWMk8bctarKJwE2d5lnTlC7GvbqShTXHrE" />
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "Person",
+        "name": "Dwayne Forde",
+        "givenName": "Dwayne",
+        "familyName": "Forde",
+        "url": "http://www.dwayne.io",
+        "homeLocation": "Toronto",
+        "sameAs": [
+          "https://github.com/osis",
+          "https://twitter.com/dwayneforde",
+          "https://www.linkedin.com/in/dwayneforde/",
+          "https://medium.com/@dwayneforde"
+        ]
       }
-    });
-  }
+    </script>
+    <!-- /Google -->
+    <link href="https://use.fontawesome.com/releases/v5.0.2/css/all.css" rel="stylesheet" />
+    <style>
+      html,
+      body {
+        font-family: "Courier New", Courier, monospace;
+        color: white;
+        background-color: black;
+      }
 
-  function paintGlyph(column, index, row, replace) {
-    var size = glyphSize / pixelRatio;
-    var cellHeight = Math.floor(rowHeight * pixelRatio);
-    var left = index * columnWidth;
-    var x = left + columnWidth / 2 + column.xOffset - size / 2;
-    var y = Math.round((row * rowHeight + column.yOffset) * pixelRatio - cellHeight / 2) / pixelRatio;
-    var glyph = column.glyphs[row];
-    if (replace) glyphField.clearRect(left, y, columnWidth, cellHeight / pixelRatio);
-    glyphField.globalAlpha = glyph.brightness;
-    glyphField.drawImage(glyphAtlas.canvas, glyph.symbol * glyphSize,
-      Math.floor((glyphSize - cellHeight) / 2), glyphSize, cellHeight,
-      x, y, size, cellHeight / pixelRatio);
-  }
+      body {
+        margin: 0;
+        padding: 0;
+      }
 
-  function fillScreen() {
-    var nextWidth = window.innerWidth;
-    var nextHeight = window.innerHeight;
-    // Limit the size of the two full-screen bitmaps on high-DPI ultrawide displays.
-    var nextRatio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5000000 / (nextWidth * nextHeight)));
-    if (width === nextWidth && height === nextHeight && pixelRatio === nextRatio) return;
+      #rain {
+        position: relative;
+        z-index: 0;
+      }
 
-    width = nextWidth;
-    height = nextHeight;
-    pixelRatio = nextRatio;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    context.scale(pixelRatio, pixelRatio);
+      #canvasOfDoom {
+        display: block;
+      }
 
-    var columnCount = Math.max(1, Math.ceil(width / columnWidth));
-    rowCount = Math.ceil(height / rowHeight) + 1;
-    while (columns.length < columnCount) {
-      columns.push(createColumn());
+      a,
+      any-link {
+        color: white;
+        text-decoration: none;
+        margin: 0px 3px;
+      }
+
+      p a,
+      p a:-webkit-any-link {
+        color: lime;
+        text-decoration: underline;
+        margin: auto;
+      }
+
+      .bgBlack {
+        background-color: black !important;
+      }
+
+      .borderBlack {
+        border-color: black !important;
+      }
+
+      .black,
+      .black a,
+      .black a:-webkit-any-link {
+        color: black;
+      }
+
+      #name,
+      #social {
+        position: absolute;
+        bottom: 8px;
+      }
+
+      #name {
+        left: 8px;
+      }
+
+      #social {
+        font-family: "Font Awesome 5 Brands";
+        font-size: 1.1em;
+        right: 8px;
+      }
+
+      .bar {
+        position: absolute;
+        bottom: 0;
+
+        width: 136px;
+        left: 50%;
+        margin-left: -68px;
+        text-align: center;
+      }
+
+      .bar .btn {
+        float: left;
+        width: 20px;
+        height: 20px;
+        margin: 5px;
+
+        border: 2px solid #eee;
+        border-radius: 20px;
+        background-color: white;
+        -webkit-transition: all 1s linear;
+      }
+
+      .content {
+        text-align: center;
+        position: absolute;
+        overflow: hidden;
+        background-color: rgba(0, 0, 0, 0.8);
+        left: 50%;
+        width: 34%;
+        height: 0px;
+        margin-left: -17%;
+        -webkit-transition: height 4s ease-out;
+      }
+
+      .content img {
+        width: 90%;
+      }
+    </style>
+  </head>
+
+  <!-- The Body -->
+  <body>
+    <div id="rain">
+      <canvas id="canvasOfDoom">
+        <h1>Well this sucks; your browser is outdated. :(</h1>
+
+        <p>
+          Please consider <a href="https://browser-update.org/update.html" target="_blank">upgrading</a> and visiting
+          again.
+        </p>
+        <p>
+          TLDR - Full stack software developer, product shipper, and lifelong learner. Have had the pleasure of working
+          with the automotive, entertainment, telecom, sports, and other industries to deploy solutions in a highly
+          interactive and compelling manner. Have also presented work at events like TEDx Silicon North and has also
+          been featured in major publications, including The Globe and Mail and The Toronto Star.
+        </p>
+        <p>
+          <a href="https://twitter.com/dwayneforde" target="_blank">Twitter</a>
+          <a href="https://www.linkedin.com/in/dwayneforde/" target="_blank">LinkedIn</a>
+          <a href="https://www.instagram.com/dwayneforde/" target="_blank">Instagram</a>
+          <a href="https://github.com/Osis" target="_blank">Github</a>
+        </p>
+      </canvas>
+    </div>
+    <div class="bar">
+      <div class="btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color: #ff5050"></div>
+      <div class="btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color: #79f454"></div>
+      <div class="btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color: #33ccff"></div>
+      <div class="btn" onClick="toggleBgColour(event)"></div>
+    </div>
+    <div id="name"></div>
+    <div id="social"></div>
+  </body>
+
+  <!-- The Brains -->
+  <script type="text/javascript">
+    var rain = document.getElementById("rain");
+    var canvas = document.getElementById("canvasOfDoom");
+    var context = canvas.getContext("2d");
+    var glyphAtlas = document.createElement("canvas").getContext("2d");
+    var glyphField = document.createElement("canvas").getContext("2d");
+    var streamMask = document.createElement("canvas").getContext("2d");
+    var trailRamp = document.createElement("canvas").getContext("2d");
+    var symbols = "ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ZNVX=+<>*";
+    var textColor = "#79f454";
+    var lightBackground = false;
+    var columnWidth = 13 / 0.7;
+    var rowHeight = 11;
+    var animationSpeed = 0.4;
+    var columns = [];
+    var width, height, pixelRatio, rowCount, glyphSize;
+    var resizeTimer;
+    var paintInterval = 1000 / 60;
+    var nextPaintAt = 0;
+    var previousFrame;
+
+    // The mask uses a single fading strip, scaled to each stream's length.
+    trailRamp.canvas.width = 1;
+    trailRamp.canvas.height = 128;
+    var fade = trailRamp.createLinearGradient(0, 0, 0, trailRamp.canvas.height);
+    fade.addColorStop(0, "transparent");
+    fade.addColorStop(0.1, "rgba(0,0,0,.32)");
+    fade.addColorStop(0.4, "rgba(0,0,0,.63)");
+    fade.addColorStop(1, "black");
+    trailRamp.fillStyle = fade;
+    trailRamp.fillRect(0, 0, 1, trailRamp.canvas.height);
+
+    function between(min, max) {
+      return min + Math.random() * (max - min);
     }
-    columns.length = columnCount;
-    columns.forEach(fillColumn);
 
-    streamMask.canvas.width = columnCount;
-    streamMask.canvas.height = height;
-    glyphField.canvas.width = Math.ceil(columnCount * columnWidth * pixelRatio);
-    glyphField.canvas.height = canvas.height;
-    glyphField.scale(pixelRatio, pixelRatio);
-    buildGlyphAtlas();
-    nextPaintAt = 0;
-  }
+    function randomGlyph() {
+      return {
+        symbol: Math.floor(Math.random() * symbols.length),
+        brightness: Math.random() < 0.1 ? 0.2 : between(0.72, 1),
+      };
+    }
 
-  function resizeRain() {
-    // Stretch the current image during live resize and rebuild the cache once it settles.
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(fillScreen, 100);
-  }
+    function createStream(head) {
+      return {
+        head: head,
+        length: between(23, 62),
+        gap: between(5, 32),
+        brightness: between(0.7, 1),
+      };
+    }
 
-  function draw(now) {
+    function createColumn() {
+      var stream = createStream(0);
+      stream.head = between(0, stream.length + stream.gap);
+      return {
+        speed: between(7, 28),
+        xOffset: between(-1.8, 1.8),
+        yOffset: between(0, rowHeight),
+        flickerIn: between(0.04, 0.14),
+        glyphs: [],
+        streams: [stream],
+      };
+    }
+
+    function fillColumn(column) {
+      var previousRows = column.glyphs.length;
+      while (column.glyphs.length < rowCount) {
+        column.glyphs.push(randomGlyph());
+      }
+      column.glyphs.length = rowCount;
+      if (rowCount <= previousRows) return;
+
+      // Seed the lower rows on load and when the viewport grows.
+      var oldest = column.streams[0];
+      while (oldest.head < rowCount) {
+        var older = createStream(0);
+        older.head = oldest.head + older.length + older.gap;
+        if (older.head - older.length >= rowCount) break;
+        column.streams.unshift(older);
+        oldest = older;
+      }
+    }
+
+    function buildGlyphAtlas() {
+      // Cache a regular glyph and a glowing head for each symbol.
+      glyphSize = Math.ceil(18 * pixelRatio);
+      var size = glyphSize / pixelRatio;
+      glyphAtlas.canvas.width = glyphSize * symbols.length;
+      glyphAtlas.canvas.height = 2 * glyphSize;
+      glyphAtlas.scale(pixelRatio, pixelRatio);
+      glyphAtlas.font = 'bold 12px "Courier New", monospace';
+      glyphAtlas.textAlign = "center";
+      glyphAtlas.textBaseline = "middle";
+      glyphAtlas.fillStyle = textColor;
+      for (var index = 0; index < symbols.length; index++) {
+        glyphAtlas.save();
+        glyphAtlas.translate((index + 0.5) * size, size / 2);
+        glyphAtlas.scale(-1, 1);
+        glyphAtlas.fillText(symbols[index], 0, 0, 8);
+        glyphAtlas.shadowColor = textColor;
+        glyphAtlas.shadowBlur = 3 * pixelRatio;
+        glyphAtlas.fillText(symbols[index], 0, size, 8);
+        glyphAtlas.shadowBlur = 0;
+        glyphAtlas.fillStyle = lightBackground ? "rgba(0,0,0,.3)" : "rgba(255,255,255,.42)";
+        glyphAtlas.fillText(symbols[index], 0, size, 8);
+        glyphAtlas.restore();
+      }
+      if (lightBackground) {
+        glyphAtlas.globalCompositeOperation = "source-atop";
+        glyphAtlas.fillStyle = "rgba(0,0,0,.3)";
+        glyphAtlas.fillRect(0, 0, size * symbols.length, 2 * size);
+      }
+      glyphField.clearRect(0, 0, columns.length * columnWidth, height);
+      columns.forEach(function (column, index) {
+        for (var row = 0; row < column.glyphs.length; row++) {
+          paintGlyph(column, index, row, false);
+        }
+      });
+    }
+
+    function paintGlyph(column, index, row, replace) {
+      var size = glyphSize / pixelRatio;
+      var cellHeight = Math.floor(rowHeight * pixelRatio);
+      var left = index * columnWidth;
+      var x = left + columnWidth / 2 + column.xOffset - size / 2;
+      var y = Math.round((row * rowHeight + column.yOffset) * pixelRatio - cellHeight / 2) / pixelRatio;
+      var glyph = column.glyphs[row];
+      if (replace) glyphField.clearRect(left, y, columnWidth, cellHeight / pixelRatio);
+      glyphField.globalAlpha = glyph.brightness;
+      glyphField.drawImage(
+        glyphAtlas.canvas,
+        glyph.symbol * glyphSize,
+        Math.floor((glyphSize - cellHeight) / 2),
+        glyphSize,
+        cellHeight,
+        x,
+        y,
+        size,
+        cellHeight / pixelRatio,
+      );
+    }
+
+    function fillScreen() {
+      var nextWidth = window.innerWidth;
+      var nextHeight = window.innerHeight;
+      // Limit the size of the two full-screen bitmaps on high-DPI ultrawide displays.
+      var nextRatio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5000000 / (nextWidth * nextHeight)));
+      if (width === nextWidth && height === nextHeight && pixelRatio === nextRatio) return;
+
+      width = nextWidth;
+      height = nextHeight;
+      pixelRatio = nextRatio;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      context.scale(pixelRatio, pixelRatio);
+
+      var columnCount = Math.max(1, Math.ceil(width / columnWidth));
+      rowCount = Math.ceil(height / rowHeight) + 1;
+      while (columns.length < columnCount) {
+        columns.push(createColumn());
+      }
+      columns.length = columnCount;
+      columns.forEach(fillColumn);
+
+      streamMask.canvas.width = columnCount;
+      streamMask.canvas.height = height;
+      glyphField.canvas.width = Math.ceil(columnCount * columnWidth * pixelRatio);
+      glyphField.canvas.height = canvas.height;
+      glyphField.scale(pixelRatio, pixelRatio);
+      buildGlyphAtlas();
+      nextPaintAt = 0;
+    }
+
+    function resizeRain() {
+      // Stretch the current image during live resize and rebuild the cache once it settles.
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fillScreen, 100);
+    }
+
+    function draw(now) {
+      requestAnimationFrame(draw);
+      // A small tolerance keeps 60 Hz refresh timestamps from missing a paint.
+      if (!width || !height || now < nextPaintAt - 0.5) return;
+
+      var elapsed = previousFrame === undefined ? 0 : Math.min((now - previousFrame) / 1000, 0.1) * animationSpeed;
+      var paintTime = previousFrame === undefined || now >= nextPaintAt + paintInterval ? now : nextPaintAt;
+      nextPaintAt = paintTime + paintInterval;
+      previousFrame = now;
+      var fieldWidth = columns.length * columnWidth;
+      var fieldLeft = (width - fieldWidth) / 2;
+      var size = glyphSize / pixelRatio;
+
+      streamMask.clearRect(0, 0, columns.length, height);
+      columns.forEach(function (column, index) {
+        column.flickerIn -= elapsed;
+        if (column.flickerIn <= 0) {
+          var flickerRow = Math.floor(Math.random() * rowCount);
+          column.glyphs[flickerRow] = randomGlyph();
+          column.flickerIn = between(0.04, 0.14);
+          paintGlyph(column, index, flickerRow, true);
+        }
+
+        var streams = column.streams;
+        var advance = column.speed * elapsed;
+        streams.forEach(function (stream) {
+          stream.head += advance;
+        });
+
+        var latest = streams[streams.length - 1];
+        var nextHead = latest.head - latest.length - latest.gap;
+        if (nextHead >= 0) streams.push(createStream(nextHead));
+        while (streams.length > 1 && streams[0].head - streams[0].length >= rowCount) {
+          streams.shift();
+        }
+
+        streams.forEach(function (stream) {
+          var length = stream.length * rowHeight;
+          var bottom = (Math.floor(stream.head) + 0.5) * rowHeight + column.yOffset;
+          streamMask.globalAlpha = stream.brightness;
+          streamMask.drawImage(trailRamp.canvas, index, bottom - length, 1, length);
+        });
+      });
+
+      // Only changed glyphs are repainted. The moving mask lights them in place.
+      context.clearRect(0, 0, width, height);
+      context.drawImage(
+        glyphField.canvas,
+        fieldLeft,
+        0,
+        glyphField.canvas.width / pixelRatio,
+        canvas.height / pixelRatio,
+      );
+      context.globalCompositeOperation = "destination-in";
+      context.imageSmoothingEnabled = false;
+      context.drawImage(streamMask.canvas, fieldLeft, 0, fieldWidth, height);
+      context.globalCompositeOperation = "source-over";
+      context.imageSmoothingEnabled = true;
+
+      columns.forEach(function (column, index) {
+        var x = fieldLeft + (index + 0.5) * columnWidth + column.xOffset - size / 2;
+        column.streams.forEach(function (stream) {
+          var row = Math.floor(stream.head);
+          if (row >= rowCount) return;
+
+          var glyph = column.glyphs[row];
+          context.drawImage(
+            glyphAtlas.canvas,
+            glyph.symbol * glyphSize,
+            glyphSize,
+            glyphSize,
+            glyphSize,
+            x,
+            row * rowHeight + column.yOffset - size / 2,
+            size,
+            size,
+          );
+        });
+      });
+    }
+
+    function setTextColour(color) {
+      textColor = color;
+      buildGlyphAtlas();
+    }
+
+    function toggleBgColour(event) {
+      var button = event.currentTarget;
+      lightBackground = !lightBackground;
+      var buttons = button.parentElement.children;
+      for (var index = 0; index < buttons.length; index++) {
+        buttons[index].classList.toggle("borderBlack", lightBackground);
+      }
+      button.classList.toggle("bgBlack", lightBackground);
+      rain.style.backgroundColor = lightBackground ? "#eee" : "black";
+      document.body.classList.toggle("black", lightBackground);
+      buildGlyphAtlas();
+    }
+
+    window.addEventListener("resize", resizeRain, false);
+    fillScreen();
     requestAnimationFrame(draw);
-    // A small tolerance keeps 60 Hz refresh timestamps from missing a paint.
-    if (!width || !height || now < nextPaintAt - 0.5) return;
+  </script>
+  <script src="https://cdn.jsdelivr.net/theaterjs/latest/theater.min.js"></script>
+  <script>
+    var nameTheater = theaterJS();
+    nameTheater.addActor("name");
+    nameTheater.addScene("name:Dwayne Forde");
 
-    var elapsed = previousFrame === undefined ? 0 : Math.min((now - previousFrame) / 1000, 0.1) * animationSpeed;
-    var paintTime = previousFrame === undefined || now >= nextPaintAt + paintInterval ? now : nextPaintAt;
-    nextPaintAt = paintTime + paintInterval;
-    previousFrame = now;
-    var fieldWidth = columns.length * columnWidth;
-    var fieldLeft = (width - fieldWidth) / 2;
-    var size = glyphSize / pixelRatio;
+    var socialTheater = theaterJS();
+    var options = { accuracy: 1, speed: 1 };
+    socialTheater.addActor("social", options);
+    socialTheater.addScene(
+      'social:<a href="https://github.com/osis"><i class="fab fa-github"></i></a> <a href="https://www.linkedin.com/in/dwayneforde/">&#xf0e1;</a> <a href="https://medium.com/@dwayneforde"><i class="fab fa-medium"></i></a> <a href="https://twitter.com/dwayneforde">&#xf099;</a>',
+    );
+  </script>
+  <script>
+    (function (i, s, o, g, r, a, m) {
+      i["GoogleAnalyticsObject"] = r;
+      ((i[r] =
+        i[r] ||
+        function () {
+          (i[r].q = i[r].q || []).push(arguments);
+        }),
+        (i[r].l = 1 * new Date()));
+      ((a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]));
+      a.async = 1;
+      a.src = g;
+      m.parentNode.insertBefore(a, m);
+    })(window, document, "script", "https://www.google-analytics.com/analytics.js", "ga");
 
-    streamMask.clearRect(0, 0, columns.length, height);
-    columns.forEach(function(column, index) {
-      column.flickerIn -= elapsed;
-      if (column.flickerIn <= 0) {
-        var flickerRow = Math.floor(Math.random() * rowCount);
-        column.glyphs[flickerRow] = randomGlyph();
-        column.flickerIn = between(0.04, 0.14);
-        paintGlyph(column, index, flickerRow, true);
-      }
-
-      var streams = column.streams;
-      var advance = column.speed * elapsed;
-      streams.forEach(function(stream) {
-        stream.head += advance;
-      });
-
-      var latest = streams[streams.length - 1];
-      var nextHead = latest.head - latest.length - latest.gap;
-      if (nextHead >= 0) streams.push(createStream(nextHead));
-      while (streams.length > 1 && streams[0].head - streams[0].length >= rowCount) {
-        streams.shift();
-      }
-
-      streams.forEach(function(stream) {
-        var length = stream.length * rowHeight;
-        var bottom = (Math.floor(stream.head) + 0.5) * rowHeight + column.yOffset;
-        streamMask.globalAlpha = stream.brightness;
-        streamMask.drawImage(trailRamp.canvas, index, bottom - length, 1, length);
-      });
-    });
-
-    // Only changed glyphs are repainted. The moving mask lights them in place.
-    context.clearRect(0, 0, width, height);
-    context.drawImage(glyphField.canvas, fieldLeft, 0, glyphField.canvas.width / pixelRatio, canvas.height / pixelRatio);
-    context.globalCompositeOperation = 'destination-in';
-    context.imageSmoothingEnabled = false;
-    context.drawImage(streamMask.canvas, fieldLeft, 0, fieldWidth, height);
-    context.globalCompositeOperation = 'source-over';
-    context.imageSmoothingEnabled = true;
-
-    columns.forEach(function(column, index) {
-      var x = fieldLeft + (index + 0.5) * columnWidth + column.xOffset - size / 2;
-      column.streams.forEach(function(stream) {
-        var row = Math.floor(stream.head);
-        if (row >= rowCount) return;
-
-        var glyph = column.glyphs[row];
-        context.drawImage(glyphAtlas.canvas, glyph.symbol * glyphSize, glyphSize, glyphSize, glyphSize,
-          x, row * rowHeight + column.yOffset - size / 2, size, size);
-      });
-    });
-  }
-
-  function setTextColour(color) {
-    textColor = color;
-    buildGlyphAtlas();
-  }
-
-  function toggleBgColour(event) {
-    var button = event.currentTarget;
-    lightBackground = !lightBackground;
-    var buttons = button.parentElement.children;
-    for (var index = 0; index < buttons.length; index++) {
-      buttons[index].classList.toggle('borderBlack', lightBackground);
-    }
-    button.classList.toggle('bgBlack', lightBackground);
-    rain.style.backgroundColor = lightBackground ? 'white' : 'black';
-    document.body.classList.toggle('black', lightBackground);
-    buildGlyphAtlas();
-  }
-
-  window.addEventListener('resize', resizeRain, false);
-  fillScreen();
-  requestAnimationFrame(draw);
-</script>
-<script src="https://cdn.jsdelivr.net/theaterjs/latest/theater.min.js"></script>
-<script>
-  var nameTheater = theaterJS()
-  nameTheater.addActor('name')
-  nameTheater.addScene('name:Dwayne Forde')
-
-  var socialTheater = theaterJS()
-  var options = { accuracy: 1, speed: 1 };
-  socialTheater.addActor('social', options)
-  socialTheater.addScene('social:<a href="https://github.com/osis"><i class="fab fa-github"></i></a> <a href="https://www.linkedin.com/in/dwayneforde/">&#xf0e1;</a> <a href="https://medium.com/@dwayneforde"><i class="fab fa-medium"></i></a> <a href="https://twitter.com/dwayneforde">&#xf099;</a>')
-</script>
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-83251672-1', 'auto', {'allowLinker': true});
-  ga('require', 'linker');
-  ga('linker:autoLink', ['dwayne.io', 'dwayneforde.io', 'dwayneforde.com'] );
-  ga('send', 'pageview');
-</script>
+    ga("create", "UA-83251672-1", "auto", { allowLinker: true });
+    ga("require", "linker");
+    ga("linker:autoLink", ["dwayne.io", "dwayneforde.io", "dwayneforde.com"]);
+    ga("send", "pageview");
+  </script>
 </html>
