@@ -14,7 +14,10 @@
       content="Product shipper, tech/org advisor, and lifelong tech tinkerer. Former interim-CTO, principal engineer, and product shipper in general at True Diversity, VMware, Pivotal, and Xtreme Labs."
     />
     <meta name="author" content="Dwayne Forde" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <!-- Google -->
     <meta name="google-site-verification" content="YNe6E5LWyOJD8s82D-Jx_-1mvQerzm6Qwl6CVBaFIFg" />
     <meta name="google-site-verification" content="zOLzaMltvpD2NhwSf7obo2xiUJVnVWTbxj23Q9TziVM" />
@@ -75,56 +78,122 @@
         margin: auto;
       }
 
-      .bgBlack {
-        background-color: black !important;
-      }
-
-      .borderBlack {
-        border-color: black !important;
-      }
-
-      .black,
-      .black a,
-      .black a:-webkit-any-link {
-        color: black;
-      }
-
-      #name,
-      #social {
-        position: absolute;
-        bottom: 8px;
+      .site-footer {
+        --footer-bottom-padding: 0px;
+        --footer-key-size: 44px;
+        --footer-line-height: 1.25rem;
+        /* Match the space around the text centered in the keys' row. */
+        --footer-side-padding: max(0px, (var(--footer-key-size) - var(--footer-line-height)) / 2);
+        position: fixed;
+        z-index: 1;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 8px;
+        padding: 0 var(--footer-side-padding) var(--footer-bottom-padding);
+        padding-right: calc(var(--footer-side-padding) + env(safe-area-inset-right, 0px));
+        padding-bottom: calc(var(--footer-bottom-padding) + env(safe-area-inset-bottom, 0px));
+        padding-left: calc(var(--footer-side-padding) + env(safe-area-inset-left, 0px));
+        border-top: 1px solid #596557;
+        background-color: rgb(10 13 10 / 80%);
+        color: #e1e9df;
+        line-height: var(--footer-line-height);
       }
 
       #name {
-        left: 8px;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
       }
 
       #social {
+        grid-column: 3;
+        grid-row: 1;
         font-family: "Font Awesome 5 Brands";
         font-size: 1.1em;
-        right: 8px;
+        text-align: right;
       }
 
-      .bar {
-        position: absolute;
-        bottom: 0;
-
-        width: 136px;
-        left: 50%;
-        margin-left: -68px;
-        text-align: center;
+      #social a {
+        color: inherit;
       }
 
-      .bar .btn {
-        float: left;
-        width: 20px;
-        height: 20px;
-        margin: 5px;
+      #social a:last-child {
+        margin-right: 0;
+      }
 
-        border: 2px solid #eee;
-        border-radius: 20px;
-        background-color: white;
-        -webkit-transition: all 1s linear;
+      .matrix-controls {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        display: flex;
+      }
+
+      .matrix-controls .btn {
+        display: grid;
+        place-items: center;
+        width: var(--footer-key-size);
+        height: var(--footer-key-size);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--rain-color, inherit);
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .key-label::before,
+      .key-label::after {
+        color: #a2afa0;
+      }
+
+      .key-label::before {
+        content: "[";
+      }
+
+      .key-label::after {
+        content: "]";
+      }
+
+      .matrix-controls .btn[aria-pressed="true"] {
+        background-color: #1b241a;
+        box-shadow: inset 0 -2px currentColor;
+      }
+
+      @media (hover: hover) {
+        .matrix-controls .btn:hover {
+          background-color: #293328;
+        }
+      }
+
+      .matrix-controls .btn:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -2px;
+      }
+
+      @media (max-width: 480px) {
+        .site-footer {
+          --footer-side-padding: 12px;
+          --footer-bottom-padding: var(--footer-side-padding);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .matrix-controls {
+          grid-column: 1 / -1;
+        }
+
+        #name,
+        #social {
+          grid-row: 2;
+        }
+
+        #social {
+          grid-column: 2;
+        }
       }
 
       .content {
@@ -169,14 +238,24 @@
         </p>
       </canvas>
     </div>
-    <div class="bar">
-      <div class="btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color: #ff5050"></div>
-      <div class="btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color: #79f454"></div>
-      <div class="btn" onClick="setTextColour(this.style.backgroundColor)" style="background-color: #33ccff"></div>
-      <div class="btn" onClick="toggleBgColour(event)"></div>
-    </div>
-    <div id="name"></div>
-    <div id="social"></div>
+    <footer class="site-footer">
+      <div class="matrix-controls" role="group" aria-label="Matrix colors">
+        <button class="btn rain-color" type="button" aria-label="Red rain" aria-pressed="false" style="--rain-color: #ff5050">
+          <span class="key-label" aria-hidden="true">R</span>
+        </button>
+        <button class="btn rain-color" type="button" aria-label="Green rain" aria-pressed="true" style="--rain-color: #79f454">
+          <span class="key-label" aria-hidden="true">G</span>
+        </button>
+        <button class="btn rain-color" type="button" aria-label="Blue rain" aria-pressed="false" style="--rain-color: #33ccff">
+          <span class="key-label" aria-hidden="true">B</span>
+        </button>
+        <button class="btn" id="light-background" type="button" aria-label="Light background" aria-pressed="false">
+          <span class="key-label" aria-hidden="true">◐</span>
+        </button>
+      </div>
+      <div id="name"></div>
+      <div id="social"></div>
+    </footer>
   </body>
 
   <!-- The Brains -->
@@ -189,7 +268,8 @@
     var streamMask = document.createElement("canvas").getContext("2d");
     var trailRamp = document.createElement("canvas").getContext("2d");
     var symbols = "ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ZNVX=+<>*";
-    var textColor = "#79f454";
+    var selectedRainColor = document.querySelector('.rain-color[aria-pressed="true"]');
+    var textColor = selectedRainColor.style.getPropertyValue("--rain-color").trim();
     var lightBackground = false;
     var columnWidth = 13 / 0.7;
     var rowHeight = 11;
@@ -445,23 +525,24 @@
       });
     }
 
-    function setTextColour(color) {
-      textColor = color;
-      buildGlyphAtlas();
-    }
+    document.querySelectorAll(".rain-color").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (button === selectedRainColor) return;
+        selectedRainColor.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-pressed", "true");
+        selectedRainColor = button;
+        textColor = button.style.getPropertyValue("--rain-color").trim();
+        buildGlyphAtlas();
+      });
+    });
 
-    function toggleBgColour(event) {
+    document.getElementById("light-background").addEventListener("click", function (event) {
       var button = event.currentTarget;
       lightBackground = !lightBackground;
-      var buttons = button.parentElement.children;
-      for (var index = 0; index < buttons.length; index++) {
-        buttons[index].classList.toggle("borderBlack", lightBackground);
-      }
-      button.classList.toggle("bgBlack", lightBackground);
+      button.setAttribute("aria-pressed", String(lightBackground));
       rain.style.backgroundColor = lightBackground ? "#eee" : "black";
-      document.body.classList.toggle("black", lightBackground);
       buildGlyphAtlas();
-    }
+    });
 
     window.addEventListener("resize", resizeRain, false);
     fillScreen();
