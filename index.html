@@ -34,14 +34,14 @@
         "homeLocation": "Toronto",
         "sameAs": [
           "https://github.com/osis",
-          "https://twitter.com/dwayneforde",
           "https://www.linkedin.com/in/dwayneforde/",
-          "https://medium.com/@dwayneforde"
+          "https://x.com/dwayneforde",
+          "https://bsky.app/profile/dwayne.io"
         ]
       }
     </script>
     <!-- /Google -->
-    <link href="https://use.fontawesome.com/releases/v5.0.2/css/all.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
     <style>
       html,
       body {
@@ -113,7 +113,6 @@
       #social {
         grid-column: 3;
         grid-row: 1;
-        font-family: "Font Awesome 5 Brands";
         font-size: 1.1em;
         text-align: right;
       }
@@ -232,10 +231,10 @@
           been featured in major publications, including The Globe and Mail and The Toronto Star.
         </p>
         <p>
-          <a href="https://twitter.com/dwayneforde" target="_blank">Twitter</a>
+          <a href="https://github.com/osis" target="_blank">GitHub</a>
           <a href="https://www.linkedin.com/in/dwayneforde/" target="_blank">LinkedIn</a>
-          <a href="https://www.instagram.com/dwayneforde/" target="_blank">Instagram</a>
-          <a href="https://github.com/Osis" target="_blank">Github</a>
+          <a href="https://x.com/dwayneforde" target="_blank">X</a>
+          <a href="https://bsky.app/profile/dwayne.io" target="_blank">Bluesky</a>
         </p>
       </canvas>
     </div>
@@ -559,7 +558,10 @@
     var options = { accuracy: 1, speed: 1 };
     socialTheater.addActor("social", options);
     socialTheater.addScene(
-      'social:<a href="https://github.com/osis"><i class="fab fa-github"></i></a> <a href="https://www.linkedin.com/in/dwayneforde/">&#xf0e1;</a> <a href="https://medium.com/@dwayneforde"><i class="fab fa-medium"></i></a> <a href="https://twitter.com/dwayneforde">&#xf099;</a>',
+      'social:<a href="https://github.com/osis" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a> ' +
+        '<a href="https://www.linkedin.com/in/dwayneforde/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a> ' +
+        '<a href="https://x.com/dwayneforde" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a> ' +
+        '<a href="https://bsky.app/profile/dwayne.io" aria-label="Bluesky"><i class="fa-brands fa-bluesky" aria-hidden="true"></i></a>',
     );
   </script>
   <script>
