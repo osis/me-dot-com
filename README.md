@@ -1,1 +1,1 @@
-![Matrix rain cycling through green, red, blue, and light mode](https://github.com/user-attachments/assets/eaf2f6c0-66be-4194-bda4-953f41b25574)
+![Matrix rain cycling through green, red, and blue on a dark background](https://github.com/user-attachments/assets/cb2f6ab3-5eb5-492c-b64b-f2ac6fe2bebe)
